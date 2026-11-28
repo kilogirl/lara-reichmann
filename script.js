@@ -845,6 +845,9 @@ function resetHeroVideo() {
 /* UNLOAD PROJECT VIDEOS */
 
 function unloadProjectVideo() {
+
+  destroyMobileSlideshow();
+
   resetHeroVideo();
 
   projectGallery.querySelectorAll("iframe").forEach(video => {
@@ -852,6 +855,7 @@ function unloadProjectVideo() {
   });
 
   document.querySelector("#project-excerpts-list")?.replaceChildren();
+
 }
 
 
@@ -980,6 +984,8 @@ function loadProjectVideo(project) {
 
 function renderGallery(project) {
 
+  destroyMobileSlideshow();
+
   projectGallery.replaceChildren();
 
   const items = project.gallery?.length
@@ -1040,7 +1046,230 @@ function renderGallery(project) {
 
   });
 
+  setupMobileSlideshow();
+
 }
+
+
+/* =========================================
+   MOBILE GALLERY — SLIDESHOW
+   ========================================= */
+
+let mobileSlideshowCleanup = null;
+
+function destroyMobileSlideshow() {
+
+  if (mobileSlideshowCleanup) {
+    mobileSlideshowCleanup();
+    mobileSlideshowCleanup = null;
+  }
+
+}
+
+function setupMobileSlideshow() {
+
+  const mobile = window.matchMedia("(max-width: 760px)");
+
+  let currentSlide = 0;
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  const controller = new AbortController();
+  const signal = controller.signal;
+
+  /* CREATE NAVIGATION */
+
+  const controls = document.createElement("div");
+
+  controls.className = "gallery-slideshow-controls";
+
+  controls.innerHTML = `
+    <button type="button" class="slideshow-prev"
+      aria-label="Previous image">‹</button>
+
+    <span class="gallery-slideshow-counter"
+      aria-live="polite"></span>
+
+    <button type="button" class="slideshow-next"
+      aria-label="Next image">›</button>
+  `;
+
+  projectGallery.after(controls);
+
+  const prev = controls.querySelector(".slideshow-prev");
+  const next = controls.querySelector(".slideshow-next");
+
+  const counter = controls.querySelector(
+    ".gallery-slideshow-counter"
+  );
+
+
+  /* GET GALLERY ITEMS */
+
+  function getSlides() {
+
+    return Array.from(projectGallery.children).filter(
+      item => item.matches(".gallery-image, .gallery-video")
+    );
+
+  }
+
+
+  /* DISPLAY SELECTED SLIDE */
+
+  function showSlide(index) {
+
+    const slides = getSlides();
+
+    if (!slides.length) {
+      controls.hidden = true;
+      return;
+    }
+
+    currentSlide =
+      (index + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => {
+
+      const visible = !mobile.matches || i === currentSlide;
+
+      slide.hidden = !visible;
+
+      /* Stop Vimeo videos when leaving a slide */
+
+      if (slide.tagName === "IFRAME") {
+
+        if (!visible && slide.hasAttribute("src")) {
+          slide.dataset.slideshowSrc = slide.src;
+          slide.removeAttribute("src");
+        }
+
+        if (visible && slide.dataset.slideshowSrc) {
+          slide.src = slide.dataset.slideshowSrc;
+          delete slide.dataset.slideshowSrc;
+        }
+
+      }
+
+    });
+
+    projectGallery.scrollLeft = 0;
+
+    controls.hidden = !mobile.matches || slides.length < 2;
+
+    counter.textContent =
+      String(currentSlide + 1).padStart(2, "0") +
+      " / " +
+      String(slides.length).padStart(2, "0");
+
+  }
+
+
+  /* ARROW NAVIGATION */
+
+  prev.addEventListener("click", () => {
+
+    showSlide(currentSlide - 1);
+
+  }, { signal });
+
+  next.addEventListener("click", () => {
+
+    showSlide(currentSlide + 1);
+
+  }, { signal });
+
+
+  /* TOUCHSCREEN SWIPE */
+
+  projectGallery.addEventListener("touchstart", event => {
+
+    touchStartX = event.changedTouches[0].clientX;
+    touchStartY = event.changedTouches[0].clientY;
+
+  }, { passive: true, signal });
+
+  projectGallery.addEventListener("touchend", event => {
+
+    if (!mobile.matches) return;
+
+    const differenceX =
+      event.changedTouches[0].clientX - touchStartX;
+
+    const differenceY =
+      event.changedTouches[0].clientY - touchStartY;
+
+    if (
+      Math.abs(differenceX) > 45 &&
+      Math.abs(differenceX) > Math.abs(differenceY) * 1.5
+    ) {
+
+      if (event.cancelable) event.preventDefault();
+
+      if (differenceX < 0) {
+        showSlide(currentSlide + 1);
+      } else {
+        showSlide(currentSlide - 1);
+      }
+
+    }
+
+  }, { passive: false, signal });
+
+
+  /* UPDATE WHEN SCREEN SIZE CHANGES */
+
+  mobile.addEventListener("change", () => {
+
+    showSlide(currentSlide);
+
+  }, { signal });
+
+
+  /* UPDATE IF AN IMAGE FAILS TO LOAD */
+
+  const observer = new MutationObserver(() => {
+
+    const slides = getSlides();
+
+    currentSlide = Math.min(
+      currentSlide,
+      Math.max(0, slides.length - 1)
+    );
+
+    showSlide(currentSlide);
+
+  });
+
+  observer.observe(projectGallery, {
+    childList: true
+  });
+
+
+  /* CLEANUP WHEN LEAVING PROJECT */
+
+  mobileSlideshowCleanup = () => {
+
+    controller.abort();
+    observer.disconnect();
+
+    controls.remove();
+
+    getSlides().forEach(slide => {
+
+      slide.hidden = false;
+
+    });
+
+  };
+
+
+  /* INITIAL SLIDE */
+
+  showSlide(0);
+
+}
+
 
 /* =========================================
 
