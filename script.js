@@ -14,7 +14,7 @@ const projects = {
 
   date: "2023-09-01",
 
-  vimeo: "https://player.vimeo.com/video/1250013713?h=40c258217b",
+ video: "assets/videos/loading_suns.mp4",
 
   image: "assets/projects/works/loading_01.webp",
 
@@ -72,7 +72,7 @@ From a satellite’s point of view, the work unfolds as an ever-changing fiction
 
   date: "2025-12-01",
 
-  vimeo: "https://player.vimeo.com/video/1250387298?h=2059bd6340",
+  video: "assets/videos/point_source.mp4",
 
   image: "assets/projects/works/point_01.webp",
 
@@ -208,7 +208,7 @@ gallery: [
 
   date: "2024-01-01",
 
-  vimeo: "https://player.vimeo.com/video/1250384890?h=7a022e095a&background=1&autoplay=1&loop=1&muted=1",
+ video: "assets/videos/disposable_bodies.mp4",
 
   image: "assets/projects/works/disposable_01.webp",
 
@@ -312,7 +312,7 @@ Following the work of A.H.K. at the observatory, the installation unfolds throug
 
   date: "2026-01-01",
 
-  vimeo: "",
+  video: "assets/videos/bal_des_folles.mp4",
 
   image: "assets/projects/works/bal_01.webp",
 
@@ -400,7 +400,7 @@ Created from archival sources and featuring contemporary drag and cabaret artist
 
       date: "2025-09-01",
 
-      vimeo: "",
+     video: "assets/videos/faros.mp4",
 
       image: "assets/projects/works/faros_01.webp",
 
@@ -516,7 +516,7 @@ const bioView = document.querySelector("#bio-view");
 
 const projectCover = document.querySelector("#project-cover");
 
-const projectVimeo = document.querySelector("#project-vimeo");
+const projectLocalVideo = document.querySelector("#project-local-video");
 
 const projectPageTitle = document.querySelector("#project-page-title");
 
@@ -802,62 +802,60 @@ function renderProjects() {
 
 }
 
+
 /* =========================================
-
-   LOAD PROJECT VIDEO
-
+   PROJECT VIDEO — LOCAL MP4 PLAYER
    ========================================= */
 
 let videoLoadID = 0;
-
 let videoLoaderTimer = null;
-
 let videoLoaderTimeout = null;
 
-let activeVimeoPlayer = null;
+
+/* REMOVE LOADING ANIMATION */
 
 function stopVideoLoader() {
-
   clearInterval(videoLoaderTimer);
-
   clearTimeout(videoLoaderTimeout);
 
   document.querySelector(".project-video-loader")?.remove();
-
 }
 
-function resetHeroVideo() {
 
+/* RESET INTRO VIDEO */
+
+function resetHeroVideo() {
   videoLoadID++;
 
   stopVideoLoader();
 
-  if (activeVimeoPlayer) {
+  projectLocalVideo.onplaying = null;
+  projectLocalVideo.onerror = null;
 
-    activeVimeoPlayer.off("playing");
+  projectLocalVideo.pause();
 
-    activeVimeoPlayer.off("error");
+  projectLocalVideo.hidden = true;
+  projectLocalVideo.style.opacity = "0";
 
-    activeVimeoPlayer = null;
-
-  }
-
-  projectVimeo.hidden = true;
-
-  projectVimeo.style.opacity = "0";
-
-  projectVimeo.removeAttribute("src");
-
+  projectLocalVideo.removeAttribute("src");
+  projectLocalVideo.load();
 }
+
+
+/* UNLOAD PROJECT VIDEOS */
 
 function unloadProjectVideo() {
-
   resetHeroVideo();
 
-  projectGallery.querySelectorAll("iframe").forEach(video => video.remove());
-  document.querySelector("#project-excerpts-list")?.replaceChildren();
+  projectGallery.querySelectorAll("iframe").forEach(video => {
+    video.remove();
+  });
 
+  document.querySelector("#project-excerpts-list")?.replaceChildren();
 }
+
+
+/* LOAD PROJECT INTRO VIDEO */
 
 function loadProjectVideo(project) {
 
@@ -865,13 +863,22 @@ function loadProjectVideo(project) {
 
   const loadID = videoLoadID;
 
+  /* Prepare cover image */
+
   projectCover.hidden = !project.image;
 
-  if (project.image) projectCover.src = project.image;
+  if (project.image) {
+    projectCover.src = project.image;
+  } else {
+    projectCover.removeAttribute("src");
+  }
 
-  else projectCover.removeAttribute("src");
+  /* Projects without video */
 
-  if (!project.vimeo) return;
+  if (!project.video) return;
+
+
+  /* Fallback if video cannot play */
 
   function showFallback() {
 
@@ -880,101 +887,90 @@ function loadProjectVideo(project) {
     resetHeroVideo();
 
     projectCover.hidden = !project.image;
-
   }
 
-  try {
 
-    const url = new URL(project.vimeo);
+  /* Hide cover during video loading */
 
-    if (url.origin !== "https://player.vimeo.com" ||
+  projectCover.hidden = true;
 
-        !/^\/video\/\d+\/?$/.test(url.pathname)) return;
 
-    for (const key of ["autoplay", "muted", "loop", "background", "playsinline"]) {
+  /* CREATE LOADING ANIMATION */
 
-      url.searchParams.set(key, "1");
+  const loader = document.createElement("div");
 
-    }
+  loader.className = "project-video-loader";
 
-    projectCover.hidden = true;
+  loader.setAttribute("role", "status");
+  loader.setAttribute("aria-label", "Loading video");
 
-    const loader = document.createElement("div");
+  let circles = "";
 
-    loader.className = "project-video-loader";
+  for (let i = 0; i < 8; i++) {
 
-    loader.setAttribute("role", "status");
+    const angle = i / 8 * Math.PI * 2 - Math.PI / 2;
 
-    loader.setAttribute("aria-label", "Loading video");
+    const x = 50 + 34 * Math.cos(angle);
+    const y = 50 + 34 * Math.sin(angle);
 
-    let circles = "";
-
-    for (let i = 0; i < 8; i++) {
-
-      const angle = i / 8 * Math.PI * 2 - Math.PI / 2;
-
-      circles += `<circle cx="${50 + 34 * Math.cos(angle)}" cy="${50 + 34 * Math.sin(angle)}" r="4.2"/>`;
-
-    }
-
-    loader.innerHTML = `
-  <svg viewBox="0 0 100 100">${circles}</svg>
-  <span class="loader-text">LOADING VIDEO</span>
-`;
-
-    projectVimeo.parentElement.append(loader);
-
-    const dots = loader.querySelectorAll("circle");
-
-    let filled = 0;
-
-    videoLoaderTimer = setInterval(() => {
-
-      filled = (filled + 1) % 9;
-
-      dots.forEach((dot, index) => dot.classList.toggle("is-filled", index < filled));
-
-    }, 100);
-
-    projectVimeo.title = project.title + " — video";
-
-    projectVimeo.src = url.href;
-
-    projectVimeo.hidden = false;
-
-    const player = new Vimeo.Player(projectVimeo);
-
-    activeVimeoPlayer = player;
-
-    const reveal = () => {
-
-      if (loadID !== videoLoadID) return;
-
-      stopVideoLoader();
-
-      projectVimeo.style.opacity = "1";
-
-    };
-
-    player.on("playing", reveal);
-
-    player.on("error", showFallback);
-
-    videoLoaderTimeout = setTimeout(showFallback, 20000);
-
-    player.ready().then(() => player.getPaused()).then(paused => {
-
-      if (!paused) reveal();
-
-    }).catch(showFallback);
-
-  } catch {
-
-    showFallback();
-
+    circles += `
+      <circle cx="${x}" cy="${y}" r="4.2"/>
+    `;
   }
 
+  loader.innerHTML = `
+    <svg viewBox="0 0 100 100">
+      ${circles}
+    </svg>
+
+    <span class="loader-text">LOADING VIDEO</span>
+  `;
+
+  projectLocalVideo.parentElement.append(loader);
+
+  const dots = loader.querySelectorAll("circle");
+
+  let filled = 0;
+
+  videoLoaderTimer = setInterval(() => {
+
+    filled = (filled + 1) % 9;
+
+    dots.forEach((dot, index) => {
+      dot.classList.toggle("is-filled", index < filled);
+    });
+
+  }, 100);
+
+
+  /* VIDEO PLAYBACK */
+
+  projectLocalVideo.muted = true;
+  projectLocalVideo.defaultMuted = true;
+  projectLocalVideo.loop = true;
+  projectLocalVideo.playsInline = true;
+
+  projectLocalVideo.onplaying = () => {
+
+    if (loadID !== videoLoadID) return;
+
+    stopVideoLoader();
+
+    projectLocalVideo.style.opacity = "1";
+  };
+
+  projectLocalVideo.onerror = showFallback;
+
+  projectLocalVideo.hidden = false;
+  projectLocalVideo.src = project.video;
+
+  videoLoaderTimeout = setTimeout(showFallback, 20000);
+
+  projectLocalVideo.load();
+
+  projectLocalVideo.play().catch(showFallback);
 }
+
 
 /* =========================================
 

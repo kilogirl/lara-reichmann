@@ -209,11 +209,16 @@
       <section class="project-hero">
 
         <img class="project-video" id="project-cover" alt="">
-        <iframe class="project-vimeo" id="project-vimeo"
-          title="Project video" allow="autoplay; fullscreen; picture-in-picture"
-          referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
-
-
+          <video
+            class="project-local-video"
+            id="project-local-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="none"
+            hidden>
+          </video>
         <!-- TITLE AND FORMAT OVER VIDEO -->
         <div class="project-overlay">
           <p class="project-authors" id="project-page-authors" hidden></p>
