@@ -398,6 +398,8 @@ Created from archival sources and featuring contemporary drag and cabaret artist
 
   title: "Faros 78",
 
+  authors: "Maša Knapič and Lara Reichmann",
+
       date: "2025-09-01",
 
      video: "assets/videos/faros.mp4",
@@ -416,77 +418,37 @@ gallery: [
 
 ],
 
-      information: {
+information: {
 
-        format: "Light installation",
+  format: "Light installation",
+  duration: "",
+  year: "2025",
 
-        duration: "",
+  team: {
+    "Technical assistant": "Jakob Grčman"
+  },
 
-        year: "2025",
-
-        team: {
-
-          "3D design and animation": "Jan Krek and Lara Reichmann",
-
-          "Music and sound": "Gašper Torkar",
-
-          "Voice": "Ana Čavić",
-
-          "Narrative proofreading": "Ana Čavić",
-
-          "Set-up design": "Jan Krek"
-
-        },
-
-        credits: [
-
-          { label: "Production", value: "Aksioma- Institute for Contemporary Art, Ljubljana, 2023" },
-
-          { label: "Curator", value: "Ema Ograjenšek" },
-
-          { label: "Installation photos", value: "" },
-
-          { label: "Supporters", value: "Part of U30+ production programme for supporting young artist. " }
-
-        ],
-
-        mediaCoverage: [
-
-          {
-
-            title: "Sodobna umetnost",
-
-            url: "https://www.youtube.com/watch?v=m_ahzsa-KSw",
-
-            source: "YouTube"
-
-          },
-
-          {
-
-            title: "Aksioma ",
-
-            url: "https://aksioma.org/loading.suns",
-
-            source: "Online magazine"
-
-          }
-
-        ]
-
-      },
-
-      additionalDescription: `*Loading Suns* spark up in the absence of a human gaze. In its stead, ASTER, MODIS, MISR, CERES and MOPPIT brace the satellite for its journey through the harsh conditions of space.
-
-Terra, also known as EOS AM-1, is a multinational scientific research satellite, its monitoring mission set in the Sun-synchronous orbit around the planet, where five core sensors, ASTER, MODIS, MISR, CERES and MOPPIT, monitor Earth’s atmosphere, land and water. *Loading Suns* invites the viewer to follow the story of Terra from its humble beginnings to its eventual demise and downfall. The satellite will one day cease to serve its purpose, its story told through the polyphony of anthropomorphised voices, the inner apparatuses, through which cognition, reflection and remembrance become instances of a communal foretelling.
-
-Lara Reichmann approaches animation through the logic of the additive cut: stitching fragments of narratives and forms to achieve results that echo not only its constitutive parts but also the glitches and noise of the synthesising process. Terra’s inner world reflects the stitched fabric of the world it is obliged to monitor and observe – the satellite image of the planet, computationally reconstructed out of a myriad of fragmented images. Refection in terms of cognition and self-awareness comes by way of a continuous flow, of aggregation and computation. The unfolding narrative splits at points where the stitch itself enters the flow of observable data. Amidst the noise, a precarious form of cognition begins to face its eventual decommission, its attentive monitoring and observation turning into mourning of its Icarian descent.`,
-
-      descriptionAuthor: "Ema Ograjenšek",
-
-      color: "black"
-
+  credits: [
+    {
+      label: "Produced by",
+      value: "Lightning Guerilla"
+    },
+    {
+      label: "Photodocumentation",
+      value: "Maša Knapič"
     }
+  ],
+
+  mediaCoverage: []
+
+},
+
+additionalDescription: `Somewhere high above Siberia, more precisely at an altitude of 789 km, a collision between two satellites occurred in 2009 – the orbital crossing of Kosmos 2251 and Iridium 33. The powerful impact instantly destroyed both spacecraft, scattering thousands of pieces. As space debris with no ability to manoeuvre, they continue to orbit the Earth to this day, awaiting the gravitational forces to eventually draw them back into our atmosphere.
+
+From its position on Earth, *Faros 78* keeps watch over these remnants of cosmic disaster, tracking their movement along elliptical trajectories. The orbiting debris, with its alternating periods of recession and approach, dictates the activation of light signals through which *Faros 78* marks its current location, in the hope that fragmented spacecraft – or whatever remains of them – will one day find their way back home.`,
+
+descriptionAuthor: "",
+}
 
   ],
 
