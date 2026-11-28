@@ -1,0 +1,337 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Lara Reichmann">
+  <title>Lara Reichmann</title>
+  <link rel="preconnect" href="https://player.vimeo.com">
+  <link rel="preconnect" href="https://i.vimeocdn.com">
+  <link rel="preconnect" href="https://f.vimeocdn.com">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://player.vimeo.com/api/player.js" defer></script>
+  <script src="script.js?v=4" defer></script>
+</head>
+
+<body>
+
+  <!-- INTRODUCTION -->
+  <main class="intro" id="home" aria-label="Introduction">
+    <div class="intro-shade"></div>
+
+    <header class="intro-nav">
+      <button class="site-name" type="button" data-open="works">
+  LARA REICHMANN
+</button>
+
+<nav aria-label="Main navigation">
+  <button type="button" data-open="works">Works</button>
+  <button type="button" data-open="bio">About</button>
+</nav>
+    </header>
+  </main>
+
+
+  <!-- MAIN WORKSPACE -->
+  <section
+    class="workspace"
+    id="workspace"
+    aria-label="Portfolio section"
+    aria-hidden="true"
+    inert
+  >
+
+    <!-- WORKSPACE HEADER -->
+<header class="workspace-header">
+  <button class="site-name" type="button" data-home>
+    LARA REICHMANN
+  </button>
+
+  <nav aria-label="Section navigation">
+    <button type="button" data-open="works">Works</button>
+    <button type="button" data-open="bio">About</button>
+  </nav>
+</header>
+
+
+
+<!-- WORKS AND BIO -->
+<div class="split-view" id="split-view">
+
+  <!-- WORKS: ONE FULL-WIDTH SCROLLABLE PAGE -->
+  <section
+    class="works-view"
+    id="works-view"
+    aria-label="Works"
+  >
+
+
+    <div class="image-grid" id="image-grid"></div>
+  </section>
+
+
+  <!-- BIO -->
+  <section
+    class="bio-view"
+    id="bio-view"
+    aria-label="Biography"
+    hidden
+  >
+
+    <!-- BIO TEXT -->
+    <div class="bio-copy" id="bio-copy">
+
+      <div class="bio-introduction">
+        
+  <h2 class="external-links-title about-title">
+  About
+</h2>
+
+       <p class="bio-statement">
+  Lara Reichmann is a visual artist working in the fields of video,
+  animation, and digital graphics. Combining historical fragments
+  with fictional narratives, she (re)imagines stories of forgotten,
+  erased, or elusive places, as well as figures who exist on the
+  margins of recorded history.
+</p>
+
+<p class="bio-statement">
+  Her recent projects focus on remote sensing imagery and photography
+  as tools for data extraction, questioning the objectivity of such
+  visual material and the kind of dispersed viewpoint that digital
+  technologies make possible. Through the use of cinematographic
+  and theatrical elements, she explores different approaches to
+  storytelling within exhibition spaces.
+</p>
+
+<p class="bio-statement">
+  She has participated in several group and solo exhibitions,
+  including at Aksioma, P74 Gallery, RAVNIKAR and Kino Šiška in
+  Ljubljana, KGLU in Slovenj Gradec, Centre for Contemporary Arts
+  Celje, Krinzinger Projekte, Parallel Vienna and Private Print
+  in Skopje. She has curated several exhibitions in collaboration
+  with ETC., SCCA, Center for Contemporary Arts – Ljubljana,
+  Škuc Gallery, the student pop-up gallery 7:069 in Ljubljana,
+  WHW in Zagreb and the Pita Project platform.
+  She lives and works in Ljubljana.
+</p>
+        <a
+          class="bio-cv"
+          href="assets/Lara-Reichmann-CV.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Download CV (PDF) ↗
+        </a>
+<section class="bio-external-links">
+
+  <h2 class="external-links-title">
+    Media coverage
+  </h2>
+
+  <div class="external-links-list">
+
+    <a href="#" target="_blank" rel="noopener noreferrer">
+      Article 01
+    </a>
+
+    <a href="#" target="_blank" rel="noopener noreferrer">
+      Article 02
+    </a>
+
+    <a href="#" target="_blank" rel="noopener noreferrer">
+      Article 03
+    </a>
+
+  </div>
+
+</section>
+
+      </div>
+
+      <section class="bio-articles" aria-labelledby="bio-articles-heading">
+        <h2 id="bio-articles-heading">Articles</h2>
+
+        <div class="bio-article-list">
+
+          <div class="bio-article">
+            <span class="bio-article-year">2026</span>
+            <a href="https://example.com" target="_blank" rel="noopener noreferrer">
+              Publication title
+            </a>
+            <span class="bio-article-source">Publication name</span>
+          </div>
+
+          <div class="bio-article">
+            <span class="bio-article-year">2025</span>
+            <a href="https://example.com" target="_blank" rel="noopener noreferrer">
+              Interview with the artist
+            </a>
+            <span class="bio-article-source">Magazine name</span>
+          </div>
+
+          <div class="bio-article">
+            <span class="bio-article-year">2024</span>
+            <a href="https://example.com" target="_blank" rel="noopener noreferrer">
+              Exhibition review
+            </a>
+            <span class="bio-article-source">Publication name</span>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <!-- BIO IMAGE -->
+    <div class="bio-visual" id="bio-visual">
+      <img
+        src="assets/portret_fettich.jpg"
+        alt="Lara Reichmann"
+      >
+    </div>
+
+  </section>
+
+</div>
+
+    <!-- INDIVIDUAL PROJECT PAGE -->
+    <section
+      class="project-view"
+      id="project-view"
+      aria-label="Selected project"
+      tabindex="0"
+      hidden
+    >
+
+      <!-- FULL-SCREEN VIDEO -->
+      <section class="project-hero">
+
+        <img class="project-video" id="project-cover" alt="">
+        <iframe class="project-vimeo" id="project-vimeo"
+          title="Project video" allow="autoplay; fullscreen; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+
+
+        <!-- TITLE AND FORMAT OVER VIDEO -->
+        <div class="project-overlay">
+          <p class="project-authors" id="project-page-authors" hidden></p>
+          <h1 id="project-page-title"></h1>
+          <p id="project-page-subtitle"></p>
+
+        </div>
+
+      </section>
+
+
+      <!-- HORIZONTAL IMAGE GALLERY -->
+      <section class="project-gallery-section">
+        <div
+          class="project-gallery"
+          id="project-gallery"
+          aria-label="Project images"
+        ></div>
+      </section>
+
+      <!-- ADDITIONAL PROJECT INFORMATION -->
+      <section class="project-additional-section">
+
+        <!-- LEFT COLUMN -->
+        <aside class="project-information">
+
+          <div class="project-info-main">
+            <p class="project-info-authors" id="project-info-authors" hidden></p>
+<h2 id="project-info-title"></h2>
+
+            <div class="project-info-row">
+              <span>Format</span>
+              <span id="project-info-type"></span>
+            </div>
+
+            <div class="project-info-row">
+              <span>Duration</span>
+              <span id="project-info-duration"></span>
+            </div>
+
+            <div class="project-info-row">
+              <span>Year</span>
+              <span id="project-info-year"></span>
+            </div>
+          </div>
+
+          <div class="project-info-team">
+            <h3>The team</h3>
+
+            <div class="project-info-row">
+              <span>Video</span>
+              <span id="project-info-video"></span>
+            </div>
+
+            <div class="project-info-row">
+              <span>Sound</span>
+              <span id="project-info-sound"></span>
+            </div>
+
+            <div class="project-info-row">
+              <span>Voice</span>
+              <span id="project-info-voice"></span>
+            </div>
+          </div>
+
+          <div class="project-info-collaboration"></div>
+
+            <div class="project-info-credits">
+             <h3>Credits</h3>
+             <div id="project-info-credits"></div>
+          </div>
+
+          <div class="project-info-media">
+            <h3>Media coverage</h3>
+            <div id="project-info-media-links"></div>
+          </div>
+
+        </aside>
+
+        <!-- RIGHT COLUMN -->
+        <div class="project-description-column">
+
+          <div
+            class="project-additional-description"
+            id="project-description-text"
+          ></div>
+
+          <p
+            class="project-description-author"
+            id="project-description-author"
+          ></p>
+
+          <!-- VIDEO EXCERPTS -->
+          <section class="project-excerpts" id="project-excerpts" hidden>
+            <h2 class="external-links-title excerpts-title">Video excerpts</h2>
+            <div class="project-excerpts-list" id="project-excerpts-list"></div>
+          </section>
+
+        </div>
+
+      </section>
+
+      <!-- BOTTOM NAVIGATION -->
+      <section class="project-bottom-navigation">
+
+        <button id="back-to-top" type="button">
+          Back to the top
+        </button>
+
+        <button id="other-projects" type="button">
+          Other projects
+        </button>
+
+      </section>
+
+    </section>
+
+  </section>
+
+</body>
+</html>
