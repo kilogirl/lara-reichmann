@@ -1230,9 +1230,9 @@ background: #fff;
   display: none;
 }
 .project-additional-section {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   row-gap: 55px;
-  padding: 25px 25px 65px;
+  padding: 25px 15px 65px;
 }
   .project-information {
     font-size: 12px;
@@ -2033,19 +2033,25 @@ body:not(.project-open) .bio-view.bio-sliding {
   text-align: center;
 }
 
-/* MOBILE — WIDER VIDEO EXCERPTS */
+/* MOBILE — VIDEO EXCERPTS */
 
 @media (max-width: 760px) {
 
+  .project-description-column {
+    width: 100%;
+    min-width: 0;
+  }
+
   .project-excerpts-list {
-    width: 94vw;
+    width: 100%;
     max-width: none;
-    margin-left: calc(50% - 47vw);
+    margin: 0;
   }
 
   .project-excerpt-video {
+    display: block;
     width: 100%;
-    max-width: none;
+    max-width: 100%;
     aspect-ratio: 16 / 9;
     height: auto;
   }
