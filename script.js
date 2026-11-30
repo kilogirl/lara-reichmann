@@ -308,9 +308,9 @@ Following the work of A.H.K. at the observatory, the installation unfolds throug
 
   
   title: "Bal des Folles: Archival Study",
-  gridTitle: "Les Folles:\nArchival Study",
+  gridTitle: "Bal des Folles:\nArchival Study",
 
-  authors: "Eva Smrekar and Lara Reichmann",
+  authors: "Developed in collaboration with Eva Smrekar",
 
   date: "2020-01-01",
 
@@ -400,7 +400,7 @@ Created from archival sources and featuring contemporary drag and cabaret artist
 
   title: "Faros 78",
 
-  authors: "Maša Knapič and Lara Reichmann",
+  authors: "Developed in collaboration with Maša Knapič",
 
       date: "2023-09-01",
 
