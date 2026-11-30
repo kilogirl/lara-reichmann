@@ -17,7 +17,168 @@
 <body>
 
   <!-- INTRODUCTION -->
-  <main class="intro" id="home" aria-label="Introduction">
+<main class="intro" id="home" aria-label="Introduction">
+
+
+<video
+  class="intro-video"
+  id="intro-video"
+  autoplay
+  muted
+  loop
+  playsinline
+  preload="auto"
+  aria-hidden="true">
+</video>
+
+<script>
+  (() => {
+
+    const video = document.getElementById("intro-video");
+
+    const backgrounds = [
+      "assets/backgrounds/bal_des_folles.mp4",
+      "assets/backgrounds/disposable_bodies.mp4",
+      "assets/backgrounds/loading_suns.mp4",
+      "assets/backgrounds/point_source.mp4"
+    ];
+
+    let previous = null;
+
+    try {
+      previous = sessionStorage.getItem("lastIntroVideo");
+    } catch (error) {}
+
+    const available = backgrounds.filter(
+      path => path !== previous
+    );
+
+    const selected = available[
+      Math.floor(Math.random() * available.length)
+    ];
+
+    try {
+      sessionStorage.setItem("lastIntroVideo", selected);
+    } catch (error) {}
+
+    video.muted = true;
+    video.defaultMuted = true;
+
+    video.addEventListener("playing", () => {
+      video.classList.add("is-playing");
+    });
+
+    video.src = selected;
+
+    video.play().catch(error => {
+      console.warn("Intro video:", error);
+    });
+
+    const observer = new MutationObserver(() => {
+
+      if (document.body.classList.contains("workspace-open")) {
+        video.pause();
+      } else {
+        video.play().catch(() => {});
+      }
+
+    });
+
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+
+  })();
+</script>
+
+
+<script>
+  (() => {
+
+    const video = document.getElementById("intro-video");
+
+    const backgrounds = [
+      "assets/backgrounds/bal_des_folles.mp4",
+      "assets/backgrounds/disposable_bodies.mp4",
+      "assets/backgrounds/loading_suns.mp4",
+      "assets/backgrounds/point_source.mp4"
+    ];
+
+    let previous = null;
+
+    try {
+      previous = sessionStorage.getItem("lastIntroVideo");
+    } catch (error) {}
+
+    video.muted = true;
+    video.defaultMuted = true;
+
+    video.addEventListener("playing", () => {
+      video.classList.add("is-playing");
+    });
+
+    function selectRandomVideo() {
+
+      const available = backgrounds.filter(
+        path => path !== previous
+      );
+
+      const selected = available[
+        Math.floor(Math.random() * available.length)
+      ];
+
+      previous = selected;
+
+      try {
+        sessionStorage.setItem("lastIntroVideo", selected);
+      } catch (error) {}
+
+      video.classList.remove("is-playing");
+      video.src = selected;
+
+      video.play().catch(error => {
+        console.warn("Intro video:", error);
+      });
+
+    }
+
+    // Select video when the website first opens
+
+    selectRandomVideo();
+
+    // Detect navigation between homepage and workspace
+
+    let wasWorkspaceOpen =
+      document.body.classList.contains("workspace-open");
+
+    const observer = new MutationObserver(() => {
+
+      const isWorkspaceOpen =
+        document.body.classList.contains("workspace-open");
+
+      if (isWorkspaceOpen === wasWorkspaceOpen) return;
+
+      wasWorkspaceOpen = isWorkspaceOpen;
+
+      if (isWorkspaceOpen) {
+        video.pause();
+      } else {
+        selectRandomVideo();
+      }
+
+    });
+
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+
+  })();
+</script>
+
+
+
     <div class="intro-shade"></div>
 
     <header class="intro-nav">
@@ -116,14 +277,33 @@
   WHW in Zagreb and the Pita Project platform.
   She lives and works in Ljubljana.
 </p>
-        <a
-          class="bio-cv"
-          href="assets/Lara-Reichmann-CV.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Download CV (PDF) ↗
-        </a>
+
+<!-- BIO LINKS -->
+
+<div class="bio-links">
+
+  <a
+    href="https://www.instagram.com/reichmannlara_/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Instagram
+  </a>
+
+  <a href="mailto:EMAIL_ADDRESS">
+    E-mail
+  </a>
+
+  <a
+    href="assets/Lara-Reichmann-CV.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    CV
+  </a>
+
+</div>
+
 <section class="bio-external-links">
 
   <h2 class="external-links-title">
@@ -298,28 +478,28 @@
 
         </aside>
 
-        <!-- RIGHT COLUMN -->
-        <div class="project-description-column">
+<!-- RIGHT COLUMN -->
+<div class="project-description-column">
 
-          <div
-            class="project-additional-description"
-            id="project-description-text"
-          ></div>
+  <div
+    class="project-additional-description"
+    id="project-description-text"
+  ></div>
 
-          <p
-            class="project-description-author"
-            id="project-description-author"
-          ></p>
+  <p
+    class="project-description-author"
+    id="project-description-author"
+  ></p>
 
-          <!-- VIDEO EXCERPTS -->
-          <section class="project-excerpts" id="project-excerpts" hidden>
-            <h2 class="external-links-title excerpts-title">Video excerpts</h2>
-            <div class="project-excerpts-list" id="project-excerpts-list"></div>
-          </section>
+  <!-- VIDEO EXCERPTS -->
+  <section class="project-excerpts" id="project-excerpts" hidden>
+    <h2 class="external-links-title excerpts-title">Video excerpts</h2>
+    <div class="project-excerpts-list" id="project-excerpts-list"></div>
+  </section>
 
-        </div>
+</div>
 
-      </section>
+</section>
 
       <!-- BOTTOM NAVIGATION -->
       <section class="project-bottom-navigation">

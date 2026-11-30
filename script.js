@@ -12,7 +12,7 @@ const projects = {
 
   title: "Loading Suns",
 
-  date: "2023-09-01",
+  date: "2024-09-01",
 
  video: "assets/videos/loading_suns.mp4",
 
@@ -70,11 +70,11 @@ From a satellite’s point of view, the work unfolds as an ever-changing fiction
 
   title: "Point Source",
 
-  date: "2025-12-01",
+  date: "2026-12-01",
 
   video: "assets/videos/point_source.mp4",
 
-  image: "assets/projects/works/point_01.webp",
+  image: "assets/projects/works/point_01.png",
 
   gallery: [
   "assets/projects/works/POINT SOURCE/1.webp",
@@ -148,7 +148,7 @@ Drawing from the lived experience of astronomical observation, Lara Reichmann de
 
   title: "A Hole at the Pole",
 
-  date: "2019-01-01",
+  date: "2021-01-01",
 
   vimeo: "",
 
@@ -206,7 +206,7 @@ gallery: [
 
   title: "Disposable Bodies",
 
-  date: "2024-01-01",
+  date: "2025-01-01",
 
  video: "assets/videos/disposable_bodies.mp4",
 
@@ -306,11 +306,13 @@ Following the work of A.H.K. at the observatory, the installation unfolds throug
 
 {
 
+  
   title: "Bal des Folles: Archival Study",
+  gridTitle: "Les Folles:\nArchival Study",
 
   authors: "Eva Smrekar and Lara Reichmann",
 
-  date: "2026-01-01",
+  date: "2020-01-01",
 
   video: "assets/videos/bal_des_folles.mp4",
 
@@ -400,7 +402,7 @@ Created from archival sources and featuring contemporary drag and cabaret artist
 
   authors: "Maša Knapič and Lara Reichmann",
 
-      date: "2025-09-01",
+      date: "2023-09-01",
 
      video: "assets/videos/faros.mp4",
 
@@ -523,6 +525,7 @@ let lastProjectScrollTop = 0;
 let lastWorkspaceScrollTop = 0;
 
 let bioTransitionRunning = false;
+let navigationVersion = 0;
 
 /* =========================================
 
@@ -738,15 +741,15 @@ function renderProjects() {
 
     }
 
-    // Project title overlay
+// Project title overlay
 
-    const title = document.createElement("span");
+const title = document.createElement("span");
 
-    title.className = "project-card-title";
+title.className = "project-card-title";
 
-    title.textContent = project.title;
+title.textContent = project.gridTitle || project.title;
 
-    imageButton.append(title);
+imageButton.append(title);
 
     // Open project when image is clicked
 
@@ -1515,11 +1518,14 @@ function resetProjectScrollPositions() {
 
 }
 
-function showProject(index) {
+function showProject(index, recordHistory = true) {
 
   const project = activeProjects[index];
 
   if (!project) return;
+
+  if (recordHistory) beginNavigation(projectRoute(project));
+  const version = navigationVersion;
 
   projectPageTitle.textContent = project.title;
 
@@ -1571,6 +1577,7 @@ renderVideoExcerpts(project);
 
   requestAnimationFrame(() => {
 
+    if (version !== navigationVersion) return;
     // Reset once more before the transition begins
 
     resetProjectScrollPositions();
@@ -1595,6 +1602,7 @@ projectView.addEventListener("transitionend", (event) => {
 
   if (
 
+    event.target === projectView &&
     event.propertyName === "transform" &&
 
     projectView.classList.contains("is-active")
@@ -1617,12 +1625,15 @@ projectView.addEventListener("transitionend", (event) => {
 
 function showGrid() {
 
+  beginNavigation("works");
+  const version = navigationVersion;
   splitView.hidden = false;
 
   splitView.classList.add("is-leaving");
 
   requestAnimationFrame(() => {
 
+    if (version !== navigationVersion) return;
     projectView.classList.remove("is-active");
 
     splitView.classList.remove("is-leaving");
@@ -1639,6 +1650,7 @@ splitView.addEventListener("transitionend", (event) => {
 
   if (
 
+    event.target === splitView &&
     event.propertyName === "transform" &&
 
     !splitView.classList.contains("is-leaving") &&
@@ -1713,10 +1725,8 @@ document.querySelectorAll("[data-open]").forEach((button) => {
 
    ========================================= */
 
-document.querySelectorAll("[data-home]").forEach((button) => {
-
-  button.addEventListener("click", () => {
-
+function showHome(recordHistory = true) {
+  if (recordHistory) beginNavigation("");
     // Clear active navigation states
 
     document.querySelectorAll("[data-open]").forEach((button) => {
@@ -1743,8 +1753,11 @@ document.querySelectorAll("[data-home]").forEach((button) => {
 
     workspace.inert = true;
 
-  });
+  workspaceHeader.classList.remove("header-hidden");
+}
 
+document.querySelectorAll("[data-home]").forEach(button => {
+  button.addEventListener("click", () => showHome());
 });
 
 /* =========================================
@@ -2071,7 +2084,7 @@ document.querySelectorAll("[data-home]").forEach((button) => {
 
 async function openSection(section) {
 
-  if (bioTransitionRunning) return;
+  if (bioTransitionRunning && section === "bio") return;
 
   const workspaceIsOpen =
 
@@ -2091,13 +2104,15 @@ async function openSection(section) {
 
   ) return;
 
+  beginNavigation(section === "bio" ? "about" : "works");
+  const version = navigationVersion;
   bioTransitionRunning = true;
 
   try {
 
     if (section === "bio") {
 
-      await playBioLoader();
+      await playBioLoader(version);
 
     } else {
 
@@ -2107,7 +2122,7 @@ async function openSection(section) {
 
   } finally {
 
-    bioTransitionRunning = false;
+    if (version === navigationVersion) bioTransitionRunning = false;
 
   }
 
@@ -2133,7 +2148,7 @@ imageGrid.addEventListener("pointerout", (event) => {
 
    ========================================= */
 
-async function playBioLoader() {
+async function playBioLoader(version) {
 
   const circleCount = 8;
 
@@ -2199,12 +2214,14 @@ loader.innerHTML = `
     for (const dot of dots) {
 
       await wait(circleDelay);
+      if (version !== navigationVersion) return;
 
       dot.classList.add("is-filled");
 
     }
 
     await wait(circleDelay);
+    if (version !== navigationVersion) return;
 
     openSectionInstant("bio");
 
@@ -2231,5 +2248,97 @@ loader.innerHTML = `
     loader.remove();
 
   }
-
 }
+
+
+/* =========================================
+   INTRO — SCROLL TO WORKS
+   ========================================= */
+
+let introTouchStartY = 0;
+
+// Desktop: mouse wheel and trackpad
+
+window.addEventListener("wheel", (event) => {
+
+  if (body.classList.contains("workspace-open")) return;
+
+  if (event.ctrlKey) return;
+
+  if (event.deltaY > 10) {
+    openSection("works");
+  }
+
+}, { passive: true });
+
+
+// Mobile: swipe upwards
+
+const introScreen = document.querySelector("#home");
+
+introScreen.addEventListener("touchstart", (event) => {
+
+  introTouchStartY = event.touches[0].clientY;
+
+}, { passive: true });
+
+introScreen.addEventListener("touchend", (event) => {
+
+  if (body.classList.contains("workspace-open")) return;
+
+  const touchEndY = event.changedTouches[0].clientY;
+
+  if (introTouchStartY - touchEndY > 60) {
+    openSection("works");
+  }
+
+}, { passive: true });
+
+/* =========================================
+   BROWSER HISTORY AND SHAREABLE PROJECT LINKS
+   ========================================= */
+
+function projectRoute(project) {
+  return project.title.toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function currentRoute() {
+  return location.hash.slice(1);
+}
+
+function beginNavigation(route, recordHistory = true) {
+  navigationVersion++;
+  bioTransitionRunning = false;
+  document.querySelector(".bio-loader")?.remove();
+  document.querySelector(".gallery-lightbox.is-open .gallery-lightbox-close")?.click();
+  if (recordHistory && currentRoute() !== route) {
+    history.pushState(null, "", location.pathname + location.search + (route ? "#" + route : ""));
+  }
+}
+
+function restoreRoute() {
+  const route = currentRoute();
+  beginNavigation(route, false);
+  if (!route) {
+    showHome(false);
+    return;
+  }
+  if (route === "about") {
+    openSectionInstant("bio");
+    return;
+  }
+  openSectionInstant("works");
+  if (route === "works") return;
+  const index = activeProjects.findIndex(project => projectRoute(project) === route);
+  if (index >= 0) {
+    showProject(index, false);
+  } else {
+    history.replaceState(null, "", location.pathname + location.search + "#works");
+  }
+}
+
+window.addEventListener("popstate", restoreRoute);
+if (location.hash) restoreRoute();
