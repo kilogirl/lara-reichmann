@@ -561,7 +561,11 @@ projectView.addEventListener("scroll", () => {
 
   const current = projectView.scrollTop;
 
-  handleHeaderScroll(current, lastProjectScrollTop);
+  if (current > 10) {
+    workspaceHeader.classList.add("header-hidden");
+  } else {
+    workspaceHeader.classList.remove("header-hidden");
+  }
 
   lastProjectScrollTop = current;
 
