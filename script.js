@@ -1998,6 +1998,36 @@ document.querySelectorAll("[data-home]").forEach(button => {
 
   });
 
+  /* Fullscreen gallery — touchscreen swipe */
+  lightbox.style.touchAction = "pan-y pinch-zoom";
+  let swipeStart = null;
+
+  lightbox.addEventListener("touchstart", event => {
+    swipeStart = null;
+    if (!lightbox.classList.contains("is-open") ||
+        event.touches.length !== 1 || event.target.closest("button")) return;
+    const touch = event.changedTouches[0];
+    swipeStart = { x: touch.clientX, y: touch.clientY, id: touch.identifier };
+  }, { passive: true });
+
+  lightbox.addEventListener("touchcancel", () => {
+    swipeStart = null;
+  }, { passive: true });
+
+  lightbox.addEventListener("touchend", event => {
+    const start = swipeStart;
+    swipeStart = null;
+    if (!start || !lightbox.classList.contains("is-open") ||
+        photographs.length < 2 || event.touches.length) return;
+    const touch = Array.from(event.changedTouches).find(t => t.identifier === start.id);
+    if (!touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) <= 45 || Math.abs(dx) <= Math.abs(dy) * 1.5) return;
+    if (event.cancelable) event.preventDefault();
+    showImage(currentIndex + (dx < 0 ? 1 : -1));
+  }, { passive: false });
+
   /* Close by clicking the black background */
 
   lightbox.addEventListener("click", (event) => {

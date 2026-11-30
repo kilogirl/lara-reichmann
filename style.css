@@ -131,6 +131,7 @@ nav button {
 .site-name {
   font-family: var(--font-intro);
   font-size: clamp(14px, 1.4vw, 22px);
+  font-weight: 400;
 }
 nav {
   display: flex;
@@ -147,11 +148,11 @@ nav button.active {
   color: var(--green);
 }
 .intro nav button:hover {
-  color: #5610e3;
+  color: #244af3;
 }
 /* Connected project image and title hover */
 .project-title.hover-highlight {
-  font-weight: 700;
+  font-weight: 400;
 }
 .project-image img {
   transition: transform 0.5s ease;
@@ -238,7 +239,10 @@ body.workspace-open .workspace {
   background: transparent;
 }
 /* Workspace header typography */
-.workspace-header .site-name,
+.workspace-header .site-name {
+  font-weight: 400;
+}
+
 .workspace-header nav button {
   border: none;
   padding: 7px 0;
@@ -1612,7 +1616,7 @@ body:not(.project-open) .workspace-header {
 /* Works selected */
 body:has(.works-view:not([hidden])):not(.project-open)
 .workspace-header nav button[data-open="works"] {
-  color: var(--green);
+  color: #4a68ff ;
 }
 /* Bio selected */
 body:has(.bio-view:not([hidden])):not(.project-open)
@@ -1710,7 +1714,7 @@ body:has(.bio-view:not([hidden])):not(.project-open)
 }
 .gallery-lightbox {
   --lightbox-background: #010101;
-  --lightbox-color: #693a2000;
+  --lightbox-color: #ff5900;
   --lightbox-image-width: 85vw;
   --lightbox-image-height: 88vh;
   --lightbox-button-size: 28px;
@@ -1741,13 +1745,13 @@ body:has(.bio-view:not([hidden])):not(.project-open)
 .gallery-lightbox-image {
   display: block;
 
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
 
-  max-width: 100vw;
-  max-height: 80svh;
+  max-width: none;
+  max-height: none;
 
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
 
   border: none;
@@ -1805,18 +1809,29 @@ border: none;
 }
 
 /* Mobile */
+/* Mobile */
+
 @media (max-width: 760px) {
+
   .gallery-lightbox {
-    --lightbox-image-width: 94vw;
-    --lightbox-image-height: 80vh;
     --lightbox-button-size: 22px;
   }
+
+  .gallery-lightbox-image {
+    width: auto;
+    height: auto;
+    max-width: 100vw;
+    max-height: 80svh;
+    object-fit: contain;
+  }
+
   .gallery-lightbox-prev,
   .gallery-lightbox-next {
     top: auto;
     bottom: 10px;
     transform: none;
   }
+
 }
 /* =========================================
    BIO — HORIZONTAL SLIDE ANIMATION
