@@ -548,9 +548,9 @@ body.workspace-open .workspace {
   --bio-background: #010101;
   /* Biography */
   --bio-text-width: 680px;
-  --bio-text-size: 19px;
+  --bio-text-size: 16px;
   --bio-text-color: #ffffff;
-  --bio-line-height: 1.4;
+  --bio-line-height: 1.7;
   --bio-paragraph-gap: 16px;
   /* Download CV */
   --bio-cv-color: #ff5900;
@@ -617,7 +617,7 @@ body.workspace-open .workspace {
 /* BIOGRAPHY TEXT */
 
 .bio-statement {
-  font-family: var(--font-project-title);
+  font-family: Arial, Helvetica, sans-serif;
   font-size: var(--bio-text-size);
   font-weight: 400;
   font-style: normal;
@@ -719,7 +719,7 @@ body.workspace-open .workspace {
   line-height: 0.9;
   letter-spacing: 1px;
   color: #080810;
-  -webkit-text-stroke: 0.5px #0000e6;
+  -webkit-text-stroke: 0.2px #0000e6;
   paint-order: stroke fill;
   text-shadow: 0 0 3px rgba(255, 255, 255, 0.7);
   margin: 0 0 var(--media-title-bottom-spacing);
@@ -1437,10 +1437,10 @@ body.intro-transition .workspace-header {
   /* Typography */
   font-family: var(--font-project-title);
   font-style: italic;
-  font-weight: 400;
+  font-weight: 200;
   font-size: 10cqw;
   text-transform: none;
-  line-height: 0.75;
+  line-height: 1.15;
   letter-spacing: 1px;
   text-align: center;
   white-space: pre-line;
@@ -1475,14 +1475,11 @@ text-shadow:
 }
 /* MOBILE — WORKS GRID */
 
-/* MOBILE — WORKS GRID */
-
 @media (max-width: 760px) {
 
   .works-view {
   padding: 40px 0 0;
 }
-  }
 
   .image-grid {
     display: flex;
