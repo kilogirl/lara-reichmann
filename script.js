@@ -69,13 +69,9 @@ From a satellite’s point of view, the work unfolds as an ever-changing fiction
 {
 
   title: "Point Source",
-
   date: "2026-12-01",
-
   video: "assets/videos/point_source.mp4",
-
   image: "assets/projects/works/point_01.png",
-
   gallery: [
   "assets/projects/works/POINT SOURCE/1.webp",
   "assets/projects/works/POINT SOURCE/1.1.webp",
@@ -95,30 +91,35 @@ From a satellite’s point of view, the work unfolds as an ever-changing fiction
   ],
 
   information: {
-
     format: "Video installation",
     duration: "18’",
     year: "2025",
-    team: {
-      "3D animation": "Jan Krek",
-      "2D animation": "Dora Pejić Bach, Lara Reichmann",
-      "Sound design and music": "Gašper Torkar",
-      "Voices": "Lina Akif, Ana Čavić, Rasfan Haval",
-      "Light design": "Maša Avsec"
-    },
+team: {
+  "3D animation": "Jan Krek",
+  "2D animation": "Dora Pejić Bach, Lara Reichmann",
+  "Sound design and music": "Gašper Torkar",
+  "Voices": "Lina Akif, Ana Čavić, Rasfan Haval",
+  "Light design": "Maša Avsec"
+},
 
-    credits: [
-      {
-        label: "Project produced by",
-        value: "Kino Šiška and 2^32 Institute"
-      },
-
-        {
-    label: "Installation photos",
-    value: "Iza Štrumbelj Oblak"
+credits: [
+  {
+    label: "Project produced by",
+    value: "Kino Šiška and 2^32 Institute"
+  },
+  {
+    label: "Supported by",
+    value: "The Ministry of Culture of the Republic of Slovenia and the City of Ljubljana"
+  },
+  {
+    label: "Photodocumentation",
+    value: "Nada Zgank/2^32, Jan Krek"
+  },
+  {
+    label: "Videodocumentation",
+    value: "Jan Krek"
   }
-
-    ],
+],
 
     mediaCoverage: [
 
@@ -147,50 +148,30 @@ Drawing from the lived experience of astronomical observation, Lara Reichmann de
 {
 
   title: "A Hole at the Pole",
-
   date: "2021-01-01",
-
-  vimeo: "",
-
   image: "assets/projects/works/hole_01.webp",
 
 gallery: [
-
   "assets/projects/works/A HOLE AT THE POLE/1.webp",
-
   "assets/projects/works/A HOLE AT THE POLE/1.1.webp",
-
   "assets/projects/works/A HOLE AT THE POLE/2.webp",
-
   "assets/projects/works/A HOLE AT THE POLE/2.2.webp",
-
   "assets/projects/works/A HOLE AT THE POLE/3.webp",
-
   "assets/projects/works/A HOLE AT THE POLE/3.3.webp"
-
 ],
 
   information: {
 
     format: "Video, digital print on canvas",
-
     duration: "",
-
     year: "2019",
-
-    team: {
-
-    },
-
-    credits: [
-
-    ],
-
     mediaCoverage: [
-
     ]
-
   },
+
+  videoExcerpts: [
+  "https://player.vimeo.com/video/327175931?h=13b261eff0"
+],
 
   additionalDescription: `Even before the first man set foot in the Arctic, it was the subject of many myths and legends. As one of a few transnational territories, linked to exploration, cooperation and solidarity, it carries utopian potential to this day. The gradual melting of the ice cap in the past decades has revived the ‘race for the pole’ - a new race for exclusive rights over the sea, whose bottom is rich in natural gases and oil.
 
@@ -213,86 +194,61 @@ gallery: [
   image: "assets/projects/works/disposable_01.webp",
 
   gallery: [
-
   "assets/projects/works/DISPOSABLE BODIES/2.webp",
-
   "assets/projects/works/DISPOSABLE BODIES/2.2.webp",
-
   "assets/projects/works/DISPOSABLE BODIES/3.webp",
-
   "assets/projects/works/DISPOSABLE BODIES/3.3.webp",
-
   "assets/projects/works/DISPOSABLE BODIES/4.webp",
-
   "assets/projects/works/DISPOSABLE BODIES/4.4.webp",
-
   "assets/projects/works/DISPOSABLE BODIES/5.webp",
-
   "assets/projects/works/DISPOSABLE BODIES/5.5.webp",
-
   "assets/projects/works/DISPOSABLE BODIES/6.webp",
-
   "assets/projects/works/DISPOSABLE BODIES/7.webp",
-
   "assets/projects/works/DISPOSABLE BODIES/8.webp"
-
   ],
 
   information: {
 
     format: "Video installation",
-
-    duration: "",
-
+    duration: "9’31’’",
     year: "2024",
 
-    team: {
+team: {
+  "Animation": "Jan Krek and Lara Reichmann",
+  "Voice": "Jana Renee Wilcoxen",
+  "Sound": "Gašper Torkar",
+  "Music": "Jan Bajc Funa"
+},
 
-      "Animation": "Jan Krek and Lara Reichmann",
-
-      "Voice": "Jana Renee Wilcoxen",
-
-      "Sound": "Gašper Torkar",
-
-      "Music": "Jan Bajc Funa",
-
-      "Technical support": "Lovrenc Košenina, Matevž Ftičar, Andraž Šenica Pavletič"
-
-    },
-
-    credits: [
-
-      {
-
-        label: "Coproduction",
-
-        value: "Projekt Atol Institute, Ravnikar Projects"
-
-      },
-
-      {
-
-        label: "Supported by",
-
-        value: "The Ministry of Culture of the Republic of Slovenia and the City of Ljubljana."
-
-      },
-
-      {
-
-        label: "Installation photos",
-
-        value: "Marijo Županov"
-
-      }
-
-    ],
-
+credits: [
+  {
+    label: "Coproduction",
+    value: "Projekt Atol Institute, Ravnikar Projects"
+  },
+  {
+    label: "Supported by",
+    value: "The Ministry of Culture of the Republic of Slovenia and the City of Ljubljana"
+  },
+  {
+    label: "Photodocumentation",
+    value: "Mario Zupanov/Atol, Jan Krek"
+  },
+  {
+    label: "Videodocumentation",
+    value: "Jan Krek"
+  }
+],
     mediaCoverage: [
-
     ]
 
   },
+
+videoExcerpts: [
+  "https://player.vimeo.com/video/1250327353",
+  "https://player.vimeo.com/video/1250381337?h=5f0c27e4c9",
+  "https://player.vimeo.com/video/1250385625?h=62fe3aad4f",
+  "https://player.vimeo.com/video/1250381336?h=82ec79afaf"
+],
 
   additionalDescription: `The starting point of the project is the phenomenon of the Women Astronomical Computers, a group of mostly anonymous women who combed the night sky layer by layer and mapped and classified stars through photographic glass plates at the Harvard Observatory in the late 19th century. The analogous beginnings of computational processes and data analysis by so-called human computers highlight the complex relationship between technology and corporeality. By interweaving the sociological-historical position of the researchers and the fictional personal story of one of them, *Disposable Bodies* explores how data has been processed throughout history and how it is interpreted today. By shifting between the roles of observer and active protagonist, it questions who has the power to control the narrative and direct our gaze.
 
@@ -1413,6 +1369,14 @@ infoAuthors.hidden = !authors;
     item => item.value && item.value.trim()
 
   );
+
+  projectInfoCredits.hidden = credits.length === 0;
+
+const creditsHeading = projectInfoCredits.previousElementSibling;
+
+if (creditsHeading?.tagName === "H3") {
+  creditsHeading.hidden = credits.length === 0;
+}
 
   credits.forEach(item => {
 
