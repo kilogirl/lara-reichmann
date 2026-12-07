@@ -73,10 +73,10 @@ From a satellite’s point of view, the work unfolds as an ever-changing fiction
   video: "assets/videos/point_source.mp4",
   image: "assets/projects/works/point_01.png",
   gallery: [
+  "assets/projects/works/POINT SOURCE/2.2.webp",
   "assets/projects/works/POINT SOURCE/1.webp",
   "assets/projects/works/POINT SOURCE/1.1.webp",
   "assets/projects/works/POINT SOURCE/2.webp",
-  "assets/projects/works/POINT SOURCE/2.2.webp",
   "assets/projects/works/POINT SOURCE/3.webp",
   "assets/projects/works/POINT SOURCE/3.3.webp",
   "assets/projects/works/POINT SOURCE/4.webp",
@@ -1819,6 +1819,15 @@ document.querySelectorAll("[data-home]").forEach(button => {
       (index + photographs.length) % photographs.length;
 
     const selected = photographs[currentIndex];
+
+    image.classList.remove("is-portrait");
+
+image.onload = () => {
+  image.classList.toggle(
+    "is-portrait",
+    image.naturalHeight > image.naturalWidth
+  );
+};
 
     image.src = selected.currentSrc || selected.src;
 

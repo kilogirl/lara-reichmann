@@ -590,6 +590,29 @@ body.workspace-open .workspace {
 
   background: #010101;
 }
+/* BIO — PHOTO CREDIT */
+
+.bio-photo-credit {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: #ffffff;
+
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9);
+  z-index: 2;
+}
+
+@media (max-width: 760px) {
+  .bio-photo-credit {
+    font-size: 10px;
+    bottom: 10px;
+    right: 10px;
+  }
+}
 
 
 /* LEFT HALF — BIOGRAPHY */
@@ -1643,14 +1666,17 @@ body:not(.project-open) .workspace-header {
    NAVIGATION — ACTIVE SECTION COLOR
    ========================================= */
 /* Works selected */
+
 body:has(.works-view:not([hidden])):not(.project-open)
 .workspace-header nav button[data-open="works"] {
-  color: #4a68ff ;
+  color: #4a68ff;
 }
-/* Bio selected */
+
+/* About selected */
+
 body:has(.bio-view:not([hidden])):not(.project-open)
 .workspace-header nav button[data-open="bio"] {
-  color: var(--green);
+  color: #4a68ff;
 }
 
 /* =========================================
@@ -1693,15 +1719,6 @@ body:has(.bio-view:not([hidden])):not(.project-open)
 .workspace-header nav button {
   color: #ffffff;
 }
-
-
-/* Active About button */
-
-body:has(.bio-view:not([hidden])):not(.project-open)
-.workspace-header nav button[data-open="bio"] {
-  color: #ffffff;
-}
-
 
 /* CV link hover */
 
@@ -1765,6 +1782,10 @@ body:has(.bio-view:not([hidden])):not(.project-open)
     opacity var(--lightbox-speed) ease,
     visibility var(--lightbox-speed) ease;
 }
+.gallery-lightbox-image.is-portrait {
+  object-fit: contain;
+}
+
 .gallery-lightbox.is-open {
   opacity: 1;
   visibility: visible;
